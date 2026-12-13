@@ -1,0 +1,187 @@
+{
+  "app_name": "AquaGuard AI \u2014 Water Quality Intelligence",
+  "model_version": "1.0.0-logreg-balanced",
+  "deployed_model": "Logistic Regression (median imputer + StandardScaler + LogisticRegression, class_weight='balanced')",
+  "selection_criterion": "Highest test F1-score among the three evaluated models (as in the notebook).",
+  "trained_with_sklearn": "1.6.1 (artifact metadata); pinned in requirements.txt",
+  "evaluated_on": "2026-12-08 (audit re-run), sklearn 1.6.1",
+  "dataset_sha256": "904004bde729bfe3d2e195f46343bceead09e32a0eb95bb8184e7e20e029b2bf",
+  "dataset": {
+    "rows": 3276,
+    "duplicates_removed": 0,
+    "class_counts": {
+      "0": 1998,
+      "1": 1278
+    }
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train": 2620,
+    "n_test": 656,
+    "test_class_counts": {
+      "0": 400,
+      "1": 256
+    },
+    "majority_baseline_accuracy": 0.61
+  },
+  "historical_metrics": {
+    "Logistic Regression": {
+      "Accuracy": 0.524,
+      "Precision": 0.415,
+      "Recall": 0.531,
+      "F1": 0.466
+    },
+    "Random Forest": {
+      "Accuracy": 0.668,
+      "Precision": 0.658,
+      "Recall": 0.309,
+      "F1": 0.42
+    },
+    "Decision Tree": {
+      "Accuracy": 0.648,
+      "Precision": 0.603,
+      "Recall": 0.285,
+      "F1": 0.387
+    }
+  },
+  "recomputed_metrics_match_historical": true,
+  "confusion_matrices_test": {
+    "Logistic Regression": [
+      [
+        208,
+        192
+      ],
+      [
+        120,
+        136
+      ]
+    ],
+    "Decision Tree": [
+      [
+        352,
+        48
+      ],
+      [
+        183,
+        73
+      ]
+    ],
+    "Random Forest": [
+      [
+        359,
+        41
+      ],
+      [
+        177,
+        79
+      ]
+    ]
+  },
+  "training_medians": {
+    "ph": 7.035036795196814,
+    "Hardness": 196.92806093779086,
+    "Solids": 20866.335842223954,
+    "Chloramines": 7.118161983426347,
+    "Sulfate": 333.073545745888,
+    "Conductivity": 424.94133573042495,
+    "Organic_carbon": 14.214779561341032,
+    "Trihalomethanes": 66.56570894421057,
+    "Turbidity": 3.9696018473949692
+  },
+  "feature_ranges": {
+    "ph": {
+      "min": 0.0,
+      "max": 13.999999999999998,
+      "median": 7.036752103833548
+    },
+    "Hardness": {
+      "min": 47.432,
+      "max": 323.124,
+      "median": 196.96762686363076
+    },
+    "Solids": {
+      "min": 320.942611274359,
+      "max": 61227.19600771213,
+      "median": 20927.833606520187
+    },
+    "Chloramines": {
+      "min": 0.3520000000000003,
+      "max": 13.127000000000002,
+      "median": 7.130298973883081
+    },
+    "Sulfate": {
+      "min": 129.00000000000003,
+      "max": 481.0306423059972,
+      "median": 333.073545745888
+    },
+    "Conductivity": {
+      "min": 181.483753985146,
+      "max": 753.3426195583046,
+      "median": 421.8849682800544
+    },
+    "Organic_carbon": {
+      "min": 2.1999999999999886,
+      "max": 28.30000000000001,
+      "median": 14.218337937208588
+    },
+    "Trihalomethanes": {
+      "min": 0.7379999999999995,
+      "max": 124.0,
+      "median": 66.62248509808484
+    },
+    "Turbidity": {
+      "min": 1.45,
+      "max": 6.739,
+      "median": 3.955027562993039
+    }
+  },
+  "samples": [
+    {
+      "name": "Example A (dataset row 2001)",
+      "note": "Dataset label: potable (1)",
+      "values": {
+        "ph": 6.56,
+        "Hardness": 164.64,
+        "Solids": 30660.21,
+        "Chloramines": 8.85,
+        "Sulfate": 272.52,
+        "Conductivity": 533.58,
+        "Organic_carbon": 10.96,
+        "Trihalomethanes": 83.66,
+        "Turbidity": 4.22
+      }
+    },
+    {
+      "name": "Example B (dataset row 2988)",
+      "note": "Dataset label: non-potable (0)",
+      "values": {
+        "ph": 5.8,
+        "Hardness": 201.89,
+        "Solids": 15327.88,
+        "Chloramines": 6.86,
+        "Sulfate": 328.93,
+        "Conductivity": 281.09,
+        "Organic_carbon": 19.81,
+        "Trihalomethanes": 55.4,
+        "Turbidity": 4.43
+      }
+    },
+    {
+      "name": "Example C (dataset row 22, pH missing)",
+      "note": "Dataset label: non-potable (0); pH left blank",
+      "values": {
+        "ph": null,
+        "Hardness": 215.98,
+        "Solids": 17107.22,
+        "Chloramines": 5.61,
+        "Sulfate": 326.94,
+        "Conductivity": 436.26,
+        "Organic_carbon": 14.19,
+        "Trihalomethanes": 59.86,
+        "Turbidity": 5.46
+      }
+    }
+  ]
+}
